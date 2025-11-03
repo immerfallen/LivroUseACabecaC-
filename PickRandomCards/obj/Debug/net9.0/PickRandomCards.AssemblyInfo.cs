@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PickRandomCards")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f478da617f9751ded1c230ad5e72dab0717ca372")]
 [assembly: System.Reflection.AssemblyProductAttribute("PickRandomCards")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PickRandomCards")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
