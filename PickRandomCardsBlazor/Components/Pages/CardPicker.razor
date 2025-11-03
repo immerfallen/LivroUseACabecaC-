@@ -1,0 +1,119 @@
+@page "/card-picker"
+@rendermode InteractiveServer
+
+<PageTitle>Card Picker</PageTitle>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">🃏 Random Card Picker</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="numberOfCards" class="form-label">Number of cards to pick:</label>
+                        <input type="number" 
+                               class="form-control" 
+                               id="numberOfCards" 
+                               @bind="numberOfCards" 
+                               @bind:event="oninput"
+                               min="1" 
+                               max="52" 
+                               placeholder="Enter number of cards" />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <button class="btn btn-success btn-lg" 
+                                @onclick="PickCards" 
+                                disabled="@(numberOfCards <= 0)">
+                            🎲 Pick Cards
+                        </button>
+                        
+                        @if (pickedCards.Any())
+                        {
+                            <button class="btn btn-secondary ms-2" @onclick="ClearCards">
+                                🗑️ Clear
+                            </button>
+                        }
+                    </div>
+
+                    @if (pickedCards.Any())
+                    {
+                        <div class="alert alert-info">
+                            <h5>You picked @pickedCards.Length card(s):</h5>
+                            <div class="row">
+                                @foreach (var card in pickedCards)
+                                {
+                                    <div class="col-md-6 col-lg-4 mb-2">
+                                        <div class="card text-center @GetCardColor(card)">
+                                            <div class="card-body py-2">
+                                                <span class="card-text fw-bold">@GetCardIcon(card) @card</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    @if (errorMessage != null)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @errorMessage
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private int numberOfCards = 5;
+    private string[] pickedCards = Array.Empty<string>();
+    private string? errorMessage = null;
+
+    private void PickCards()
+    {
+        try
+        {
+            errorMessage = null;
+            
+            if (numberOfCards <= 0 || numberOfCards > 52)
+            {
+                errorMessage = "Please enter a number between 1 and 52.";
+                return;
+            }
+
+            pickedCards = PickRandomCardsBlazor.Services.CardPicker.PickSomeCards(numberOfCards);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error picking cards: {ex.Message}";
+        }
+    }
+
+    private void ClearCards()
+    {
+        pickedCards = Array.Empty<string>();
+        errorMessage = null;
+    }
+
+    private string GetCardColor(string card)
+    {
+        if (card.Contains("Hearts") || card.Contains("Diamonds"))
+            return "border-danger text-danger";
+        else
+            return "border-dark text-dark";
+    }
+
+    private string GetCardIcon(string card)
+    {
+        if (card.Contains("Hearts")) return "♥️";
+        if (card.Contains("Diamonds")) return "♦️";
+        if (card.Contains("Clubs")) return "♣️";
+        if (card.Contains("Spades")) return "♠️";
+        return "🃏";
+    }
+}
